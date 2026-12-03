@@ -203,4 +203,15 @@ mod tests {
         assert_eq!(alloc.alloc_frame(), Some(frames[63]));
         assert_eq!(alloc.alloc_frame(), Some(frames[64]));
     }
+
+    #[test]
+    fn test_repeated_alloc_free_cycle_stability() {
+        let mut alloc = FrameAllocator::<1>::new(0x4000);
+        for _ in 0..10 {
+            let f = alloc.alloc_frame().expect("frame");
+            assert_eq!(f, 0x4000);
+            assert!(alloc.free_frame(f));
+            assert_eq!(alloc.used_count(), 0);
+        }
+    }
 }
