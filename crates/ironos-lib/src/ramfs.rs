@@ -80,6 +80,22 @@ impl<const MAX_FILES: usize, const MAX_DATA: usize> RamFs<MAX_FILES, MAX_DATA> {
         Some(self.files[idx].data())
     }
 
+    /// Returns `true` if a file with `name` exists.
+    #[must_use]
+    pub fn exists(&self, name: &str) -> bool {
+        self.find_index(name).is_some()
+    }
+
+    /// Deletes a file by name, returning `true` if it existed.
+    pub fn delete(&mut self, name: &str) -> bool {
+        let Some(idx) = self.find_index(name) else {
+            return false;
+        };
+        self.files[idx] = RamFile::empty();
+        self.count -= 1;
+        true
+    }
+
     /// Creates a file or updates its content if it already exists.
     pub fn create_or_write(&mut self, name: &str, data: &[u8]) -> Result<(), &'static str> {
         let name_bytes = name.as_bytes();
