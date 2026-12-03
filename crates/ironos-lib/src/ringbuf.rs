@@ -143,4 +143,17 @@ mod tests {
         assert!(ring.push(b'z').is_ok());
         assert_eq!(ring.pop(), Some(b'z'));
     }
+
+    #[test]
+    fn test_single_byte_capacity_and_repeated_wraparound() {
+        let mut ring = RingBuffer::<1>::new();
+        for byte in b'a'..=b'f' {
+            assert!(ring.is_empty());
+            assert!(ring.push(byte).is_ok());
+            assert!(ring.is_full());
+            assert_eq!(ring.push(b'!'), Err(b'!'));
+            assert_eq!(ring.pop(), Some(byte));
+        }
+        assert!(ring.is_empty());
+    }
 }
