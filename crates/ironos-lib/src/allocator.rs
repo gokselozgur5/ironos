@@ -100,6 +100,16 @@ impl<const WORDS: usize> FrameAllocator<WORDS> {
     pub const fn used_count(&self) -> usize {
         Self::TOTAL_FRAMES - self.free_frames
     }
+
+    /// Returns true if no frames are currently allocated.
+    pub const fn is_empty(&self) -> bool {
+        self.free_frames == Self::TOTAL_FRAMES
+    }
+
+    /// Returns true if all frames are currently allocated.
+    pub const fn is_full(&self) -> bool {
+        self.free_frames == 0
+    }
 }
 
 #[cfg(test)]
