@@ -144,6 +144,12 @@ impl<const N: usize> Scheduler<N> {
         self.tasks.iter().filter(|t| t.used).count()
     }
 
+    /// Returns true if no tasks are registered.
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.active_count() == 0
+    }
+
     /// Returns the ID of the currently running task, if any.
     #[must_use]
     pub fn current_task_id(&self) -> Option<usize> {
