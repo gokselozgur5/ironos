@@ -77,12 +77,6 @@ impl<const N: usize> LineBuffer<N> {
         self.len = 0;
     }
 
-    /// Returns the current number of buffered bytes.
-    #[must_use]
-    pub const fn len(&self) -> usize {
-        self.len
-    }
-
     /// Returns the maximum capacity of the line buffer.
     #[must_use]
     pub const fn capacity(&self) -> usize {
