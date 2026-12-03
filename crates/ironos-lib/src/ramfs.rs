@@ -177,7 +177,7 @@ impl<const MAX_FILES: usize, const MAX_DATA: usize> RamFs<MAX_FILES, MAX_DATA> {
         let slot = self
             .files
             .iter_mut()
-            .find(|f| f.used && f.name() == old_name)
+            .find(|f| f.used && f.name_str() == old_name)
             .ok_or("source file not found")?;
         slot.name[..new_bytes.len()].copy_from_slice(new_bytes);
         slot.name_len = new_bytes.len();
