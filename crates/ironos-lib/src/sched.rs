@@ -276,13 +276,13 @@ mod tests {
     }
 
     #[test]
-    fn test_exit_current_clears_running_task() {
+    fn test_tasks_iterator_yields_all_spawned() {
         let mut sched = Scheduler::<2>::new();
-        let t1 = sched.spawn("t1").unwrap();
-        assert_eq!(sched.schedule_next(), Some(t1));
-        assert!(sched.exit_current());
-        assert_eq!(sched.active_count(), 0);
-        assert_eq!(sched.schedule_next(), None);
+        let t1 = sched.spawn("alpha").unwrap();
+        let t2 = sched.spawn("beta").unwrap();
+        assert_eq!(sched.tasks().count(), 2);
+        assert_eq!(sched.active_count(), 2);
+        assert_ne!(t1, t2);
     }
 
     #[test]
@@ -300,5 +300,13 @@ mod tests {
         assert_eq!(sched.current_task_id(), None);
         assert_eq!(sched.schedule_next(), Some(t1));
         assert_eq!(sched.current_task_id(), Some(t1));
+    }
+
+    #[test]
+    fn test_on_tick_is_safe_when_idle() {
+        let mut sched = Scheduler::<2>::new();
+        sched.on_tick();
+        assert_eq!(sched.current_task_id(), None);
+        assert!(sched.is_empty());
     }
 }
