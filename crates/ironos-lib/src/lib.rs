@@ -45,4 +45,14 @@ mod tests {
         assert_eq!(pte.paddr(), paddr);
         assert!(alloc.free_frame(paddr));
     }
+
+    #[test]
+    fn test_scheduler_and_ramfs_workflow() {
+        let mut sched = Scheduler::<2>::new();
+        let mut fs = RamFs::<2, 16>::new();
+        let tid = sched.spawn("logger").unwrap();
+        assert_eq!(sched.schedule_next(), Some(tid));
+        fs.create_or_write("status", b"running").unwrap();
+        assert_eq!(fs.read("status"), Some(&b"running"[..]));
+    }
 }
