@@ -154,6 +154,16 @@ impl<const MAX_FILES: usize, const MAX_DATA: usize> RamFs<MAX_FILES, MAX_DATA> {
     pub fn file_size(&self, name: &str) -> Option<usize> {
         self.read(name).map(|data| data.len())
     }
+
+    /// Removes all files from the filesystem.
+    pub fn clear(&mut self) {
+        for file in &mut self.files {
+            file.used = false;
+            file.name_len = 0;
+            file.data_len = 0;
+        }
+        self.count = 0;
+    }
 }
 
 impl<const MAX_FILES: usize, const MAX_DATA: usize> Default for RamFs<MAX_FILES, MAX_DATA> {
