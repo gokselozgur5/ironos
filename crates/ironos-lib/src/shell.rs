@@ -186,4 +186,10 @@ mod tests {
         assert!(lb.is_empty());
         assert_eq!(parse_command("   \t  "), Command::Empty);
     }
+
+    #[test]
+    fn test_unknown_command_parsing() {
+        assert_eq!(parse_command("foobar"), Command::Unknown("foobar"));
+        assert_eq!(parse_command("  reboot now  "), Command::Unknown("reboot"));
+    }
 }
