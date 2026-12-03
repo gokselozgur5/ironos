@@ -133,6 +133,21 @@ impl<const N: usize> Scheduler<N> {
         }
     }
 
+    /// Terminates and frees the task slot matching `task_id`.
+    pub fn terminate(&mut self, task_id: usize) -> bool {
+        for (idx, task) in self.tasks.iter_mut().enumerate() {
+            if task.used && task.id == task_id {
+                task.used = false;
+                task.state = TaskState::Ready;
+                if self.current == Some(idx) {
+                    self.current = None;
+                }
+                return true;
+            }
+        }
+        false
+    }
+
     /// Returns an iterator over all active tasks.
     pub fn tasks(&self) -> impl Iterator<Item = &TaskEntry> {
         self.tasks.iter().filter(|t| t.used)
