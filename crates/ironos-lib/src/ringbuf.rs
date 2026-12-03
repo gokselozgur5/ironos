@@ -222,4 +222,16 @@ mod tests {
             assert!(ring.is_empty());
         }
     }
+
+    #[test]
+    fn test_is_full_and_len_invariants_during_drain() {
+        let mut ring = RingBuffer::<2>::new();
+        assert!(ring.push(b'x').is_ok());
+        assert!(ring.push(b'y').is_ok());
+        assert!(ring.is_full());
+        assert_eq!(ring.len(), 2);
+        assert_eq!(ring.pop(), Some(b'x'));
+        assert!(!ring.is_full());
+        assert_eq!(ring.len(), 1);
+    }
 }
