@@ -271,4 +271,14 @@ mod tests {
         assert_eq!(fs.read("empty"), Some(&b""[..]));
         assert_eq!(fs.used_bytes(), 0);
     }
+
+    #[test]
+    fn test_delete_and_recreate_frees_slot() {
+        let mut fs = RamFs::<1, 4>::new();
+        fs.create_or_write("a", b"12").unwrap();
+        assert!(fs.delete("a"));
+        assert_eq!(fs.files().count(), 0);
+        assert!(fs.create_or_write("b", b"3456").is_ok());
+        assert_eq!(fs.read("b"), Some(&b"3456"[..]));
+    }
 }
