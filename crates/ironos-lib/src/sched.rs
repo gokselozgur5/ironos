@@ -334,4 +334,15 @@ mod tests {
         assert_eq!(sched.current_task_id(), None);
         assert!(sched.is_empty());
     }
+
+    #[test]
+    fn test_terminate_removes_task_and_clears_current() {
+        let mut sched = Scheduler::<2>::new();
+        let t1 = sched.spawn("t1").unwrap();
+        assert_eq!(sched.schedule_next(), Some(t1));
+        assert!(sched.terminate(t1));
+        assert_eq!(sched.current_task_id(), None);
+        assert!(sched.is_empty());
+        assert!(!sched.terminate(t1));
+    }
 }
