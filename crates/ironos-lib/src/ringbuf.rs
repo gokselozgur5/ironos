@@ -47,6 +47,19 @@ impl<const N: usize> RingBuffer<N> {
         self.len == N
     }
 
+    /// Returns the number of free bytes remaining in the buffer.
+    #[must_use]
+    pub const fn remaining_capacity(&self) -> usize {
+        N - self.len
+    }
+
+    /// Resets the ring buffer to an empty state without zeroing backing memory.
+    pub fn clear(&mut self) {
+        self.head = 0;
+        self.tail = 0;
+        self.len = 0;
+    }
+
     /// Pushes a byte into the ring buffer.
     ///
     /// Returns `Ok(())` on success, or `Err(byte)` if the buffer is full.
