@@ -274,4 +274,14 @@ mod tests {
         }
         assert!(sched.tasks().all(|t| t.ticks == 3));
     }
+
+    #[test]
+    fn test_exit_current_clears_running_task() {
+        let mut sched = Scheduler::<2>::new();
+        let t1 = sched.spawn("t1").unwrap();
+        assert_eq!(sched.schedule_next(), Some(t1));
+        assert!(sched.exit_current());
+        assert_eq!(sched.active_count(), 0);
+        assert_eq!(sched.schedule_next(), None);
+    }
 }
