@@ -156,4 +156,14 @@ mod tests {
         assert!(alloc.free_frame(f));
         assert_eq!(alloc.used_count(), 0);
     }
+
+    #[test]
+    fn test_zero_capacity_allocator() {
+        let mut alloc = FrameAllocator::<0>::new(0x1000);
+        assert_eq!(alloc.total_count(), 0);
+        assert_eq!(alloc.free_count(), 0);
+        assert_eq!(alloc.used_count(), 0);
+        assert_eq!(alloc.alloc_frame(), None);
+        assert!(!alloc.free_frame(0x1000));
+    }
 }
