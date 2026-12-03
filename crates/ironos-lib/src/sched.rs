@@ -239,4 +239,15 @@ mod tests {
         assert_eq!(sched.schedule_next(), Some(a));
         assert_eq!(sched.current_task_id(), Some(a));
     }
+
+    #[test]
+    fn test_is_empty_and_tasks_iterator() {
+        let mut sched = Scheduler::<2>::new();
+        assert!(sched.is_empty());
+        assert_eq!(sched.tasks().count(), 0);
+        let id = sched.spawn("worker").unwrap();
+        assert!(!sched.is_empty());
+        assert_eq!(sched.tasks().count(), 1);
+        assert_eq!(sched.tasks().next().unwrap().id, id);
+    }
 }
