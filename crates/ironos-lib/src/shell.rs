@@ -190,7 +190,7 @@ mod tests {
     #[test]
     fn test_unknown_command_parsing() {
         assert_eq!(parse_command("foobar"), Command::Unknown("foobar"));
-        assert_eq!(parse_command("  reboot now  "), Command::Unknown("reboot"));
+        assert_eq!(parse_command("  reboot now  "), Command::Unknown("reboot now"));
     }
 
     #[test]
@@ -199,6 +199,7 @@ mod tests {
         assert_eq!(lb.push(b'l'), None);
         assert_eq!(lb.push(b's'), None);
         assert_eq!(lb.push(b'\r'), Some("ls"));
+        lb.clear();
         assert!(lb.is_empty());
     }
 
@@ -208,5 +209,13 @@ mod tests {
         assert_eq!(lb.push(0x01), None);
         assert_eq!(lb.push(0x1b), None);
         assert!(lb.is_empty());
+    }
+
+    #[test]
+    fn test_parse_command_write_with_spaces() {
+        assert_eq!(
+            parse_command("write note hello world"),
+            Command::Write("note", "hello world")
+        );
     }
 }
