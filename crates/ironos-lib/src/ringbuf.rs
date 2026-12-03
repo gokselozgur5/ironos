@@ -234,4 +234,12 @@ mod tests {
         assert!(!ring.is_full());
         assert_eq!(ring.len(), 1);
     }
+
+    #[test]
+    fn test_pop_on_empty_buffer_returns_none() {
+        let mut ring = RingBuffer::<2>::new();
+        assert_eq!(ring.pop(), None);
+        assert!(ring.is_empty());
+        assert!(!ring.is_full());
+    }
 }
