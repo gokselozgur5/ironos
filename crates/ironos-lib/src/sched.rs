@@ -250,4 +250,14 @@ mod tests {
         assert_eq!(sched.tasks().count(), 1);
         assert_eq!(sched.tasks().next().unwrap().id, id);
     }
+
+    #[test]
+    fn test_zero_capacity_scheduler() {
+        let mut sched = Scheduler::<0>::new();
+        assert!(sched.is_empty());
+        assert_eq!(sched.active_count(), 0);
+        assert!(sched.spawn("none").is_err());
+        assert_eq!(sched.schedule_next(), None);
+        assert_eq!(sched.current_task_id(), None);
+    }
 }
