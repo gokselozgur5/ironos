@@ -97,7 +97,6 @@ impl Sv39VirtAddr {
     pub const fn is_aligned(&self) -> bool {
         self.offset == 0
     }
-}
 
 /// Returns `true` if `addr` is aligned to a 4 KiB page boundary.
 #[must_use]
