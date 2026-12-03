@@ -91,6 +91,17 @@ impl<const N: usize> RingBuffer<N> {
         }
         Some(self.buf[self.head])
     }
+
+    /// Pushes all bytes from `slice` if enough free capacity remains.
+    pub fn try_push_slice(&mut self, slice: &[u8]) -> Result<(), ()> {
+        if slice.len() > self.remaining_capacity() {
+            return Err(());
+        }
+        for &byte in slice {
+            let _ = self.push(byte);
+        }
+        Ok(())
+    }
 }
 
 impl<const N: usize> Default for RingBuffer<N> {
