@@ -90,6 +90,14 @@ impl<const WORDS: usize> FrameAllocator<WORDS> {
         self.free_frames += 1;
         true
     }
+
+    pub const fn total_count(&self) -> usize {
+        Self::TOTAL_FRAMES
+    }
+
+    pub const fn used_count(&self) -> usize {
+        Self::TOTAL_FRAMES - self.free_frames
+    }
 }
 
 #[cfg(test)]
