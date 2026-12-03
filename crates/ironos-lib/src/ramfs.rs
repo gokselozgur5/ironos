@@ -194,4 +194,24 @@ mod tests {
         }
         assert_eq!(count, 2);
     }
+
+    #[test]
+    fn test_ramfs_delete_exists_and_slot_reuse() {
+        let mut fs = RamFs::<2, 16>::default();
+        fs.create_or_write("a", b"123").unwrap();
+        fs.create_or_write("b", b"4567").unwrap();
+        assert!(fs.exists("a"));
+        assert!(!fs.exists("missing"));
+
+        assert!(fs.delete("a"));
+        assert!(!fs.delete("a"));
+        assert!(!fs.exists("a"));
+        assert_eq!(fs.file_count(), 1);
+        assert_eq!(fs.used_bytes(), 4);
+
+        fs.create_or_write("c", b"89").unwrap();
+        assert_eq!(fs.file_count(), 2);
+        assert_eq!(fs.used_bytes(), 6);
+        assert_eq!(fs.read("c"), Some(&b"89"[..]));
+    }
 }
