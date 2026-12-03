@@ -207,4 +207,14 @@ mod tests {
         assert!(sched.spawn("t3").is_err());
         assert!(sched.spawn("a_very_long_name_exceeding_limit").is_err());
     }
+
+    #[test]
+    fn test_empty_scheduler_default_and_current_task_id() {
+        let mut sched = Scheduler::<2>::default();
+        assert_eq!(sched.active_count(), 0);
+        assert_eq!(sched.current_task_id(), None);
+        assert_eq!(sched.schedule_next(), None);
+        sched.on_tick();
+        assert_eq!(sched.current_task_id(), None);
+    }
 }
