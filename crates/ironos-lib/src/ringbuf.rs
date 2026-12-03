@@ -175,4 +175,16 @@ mod tests {
         assert_eq!(ring.pop(), Some(b'x'));
         assert_eq!(ring.peek(), None);
     }
+
+    #[test]
+    fn test_peek_across_wraparound() {
+        let mut ring = RingBuffer::<2>::new();
+        assert!(ring.push(b'a').is_ok());
+        assert!(ring.push(b'b').is_ok());
+        assert_eq!(ring.pop(), Some(b'a'));
+        assert!(ring.push(b'c').is_ok());
+        assert_eq!(ring.peek(), Some(b'b'));
+        assert_eq!(ring.pop(), Some(b'b'));
+        assert_eq!(ring.peek(), Some(b'c'));
+    }
 }
