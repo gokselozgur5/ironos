@@ -167,4 +167,12 @@ mod tests {
         assert!(!buf.is_empty());
         assert_eq!(buf.push(b'\n'), Some("abc"));
     }
+
+    #[test]
+    fn test_parse_command_argument_edge_cases() {
+        assert_eq!(parse_command(""), Command::Empty);
+        assert_eq!(parse_command("cat"), Command::Cat(""));
+        assert_eq!(parse_command("write only_name"), Command::Write("only_name", ""));
+        assert_eq!(parse_command("  cat   motd  "), Command::Cat("motd"));
+    }
 }
