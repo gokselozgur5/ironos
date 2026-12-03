@@ -210,4 +210,16 @@ mod tests {
         assert!(ring.is_full());
         assert!(ring.push(b'c').is_err());
     }
+
+    #[test]
+    fn test_multiple_wraparound_cycles_preserve_order() {
+        let mut ring = RingBuffer::<3>::new();
+        for round in 0u8..5 {
+            assert!(ring.push(b'a' + round).is_ok());
+            assert!(ring.push(b'b' + round).is_ok());
+            assert_eq!(ring.pop(), Some(b'a' + round));
+            assert_eq!(ring.pop(), Some(b'b' + round));
+            assert!(ring.is_empty());
+        }
+    }
 }
