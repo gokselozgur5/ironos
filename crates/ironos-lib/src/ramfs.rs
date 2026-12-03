@@ -149,6 +149,11 @@ impl<const MAX_FILES: usize, const MAX_DATA: usize> RamFs<MAX_FILES, MAX_DATA> {
     pub fn files(&self) -> impl Iterator<Item = &RamFile<MAX_DATA>> {
         self.files.iter().filter(|f| f.used)
     }
+
+    /// Returns the size in bytes of the named file, if it exists.
+    pub fn file_size(&self, name: &str) -> Option<usize> {
+        self.read(name).map(|data| data.len())
+    }
 }
 
 impl<const MAX_FILES: usize, const MAX_DATA: usize> Default for RamFs<MAX_FILES, MAX_DATA> {
