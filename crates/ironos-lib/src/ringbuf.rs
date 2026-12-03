@@ -201,4 +201,13 @@ mod tests {
         assert!(ring.push(b'4').is_ok());
         assert_eq!(ring.pop(), Some(b'4'));
     }
+
+    #[test]
+    fn test_full_capacity_rejection_on_push() {
+        let mut ring = RingBuffer::<2>::new();
+        assert!(ring.push(b'a').is_ok());
+        assert!(ring.push(b'b').is_ok());
+        assert!(ring.is_full());
+        assert!(ring.push(b'c').is_err());
+    }
 }
