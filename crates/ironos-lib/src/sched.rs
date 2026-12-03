@@ -292,4 +292,13 @@ mod tests {
         assert!(sched.spawn("extra").is_err());
         assert_eq!(sched.active_count(), 1);
     }
+
+    #[test]
+    fn test_current_task_id_tracks_scheduled_task() {
+        let mut sched = Scheduler::<2>::new();
+        let t1 = sched.spawn("t1").unwrap();
+        assert_eq!(sched.current_task_id(), None);
+        assert_eq!(sched.schedule_next(), Some(t1));
+        assert_eq!(sched.current_task_id(), Some(t1));
+    }
 }
