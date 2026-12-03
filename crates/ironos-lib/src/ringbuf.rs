@@ -102,6 +102,19 @@ impl<const N: usize> RingBuffer<N> {
         }
         Ok(())
     }
+
+    /// Pops up to `dest.len()` bytes into `dest` and returns the count popped.
+    pub fn pop_into(&mut self, dest: &mut [u8]) -> usize {
+        let mut count = 0;
+        for slot in dest.iter_mut() {
+            let Some(byte) = self.pop() else {
+                break;
+            };
+            *slot = byte;
+            count += 1;
+        }
+        count
+    }
 }
 
 impl<const N: usize> Default for RingBuffer<N> {
