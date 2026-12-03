@@ -201,4 +201,12 @@ mod tests {
         assert_eq!(lb.push(b'\r'), Some("ls"));
         assert!(lb.is_empty());
     }
+
+    #[test]
+    fn test_line_buffer_ignores_control_characters() {
+        let mut lb = LineBuffer::<8>::new();
+        assert_eq!(lb.push(0x01), None);
+        assert_eq!(lb.push(0x1b), None);
+        assert!(lb.is_empty());
+    }
 }
