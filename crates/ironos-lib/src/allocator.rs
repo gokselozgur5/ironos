@@ -214,4 +214,14 @@ mod tests {
             assert_eq!(alloc.used_count(), 0);
         }
     }
+
+    #[test]
+    fn test_total_and_free_count_invariants() {
+        let mut alloc = FrameAllocator::<2>::new(0x1000);
+        assert_eq!(alloc.total_count(), 128);
+        for _ in 0..10 {
+            assert!(alloc.alloc_frame().is_some());
+            assert_eq!(alloc.used_count() + alloc.free_count(), alloc.total_count());
+        }
+    }
 }
