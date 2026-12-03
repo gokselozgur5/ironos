@@ -187,4 +187,18 @@ mod tests {
         assert_eq!(ring.pop(), Some(b'b'));
         assert_eq!(ring.peek(), Some(b'c'));
     }
+
+    #[test]
+    fn test_clear_after_wraparound() {
+        let mut ring = RingBuffer::<2>::new();
+        assert!(ring.push(b'1').is_ok());
+        assert_eq!(ring.pop(), Some(b'1'));
+        assert!(ring.push(b'2').is_ok());
+        assert!(ring.push(b'3').is_ok());
+        ring.clear();
+        assert!(ring.is_empty());
+        assert_eq!(ring.peek(), None);
+        assert!(ring.push(b'4').is_ok());
+        assert_eq!(ring.pop(), Some(b'4'));
+    }
 }
