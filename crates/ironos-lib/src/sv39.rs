@@ -196,4 +196,12 @@ mod tests {
         assert!(exec.is_leaf());
         assert_eq!(exec.paddr(), 0x8000_2000);
     }
+
+    #[test]
+    fn test_invalid_zero_page_table_entry() {
+        let empty = PageTableEntry::new(0, 0);
+        assert!(!empty.is_valid());
+        assert!(!empty.is_leaf());
+        assert_eq!(empty.paddr(), 0);
+    }
 }
