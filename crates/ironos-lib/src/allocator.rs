@@ -144,4 +144,16 @@ mod tests {
         assert!(!alloc.free_frame(0x1001)); // unaligned
         assert!(!alloc.free_frame(0x1000 + 64 * PAGE_SIZE)); // out of range
     }
+
+    #[test]
+    fn test_used_and_total_counts() {
+        let mut alloc = FrameAllocator::<1>::new(0x1000);
+        assert_eq!(alloc.total_count(), 64);
+        assert_eq!(alloc.used_count(), 0);
+        let f = alloc.alloc_frame().unwrap();
+        assert_eq!(alloc.used_count(), 1);
+        assert_eq!(alloc.free_count(), 63);
+        assert!(alloc.free_frame(f));
+        assert_eq!(alloc.used_count(), 0);
+    }
 }
