@@ -148,6 +148,16 @@ impl<const N: usize> Scheduler<N> {
         false
     }
 
+    /// Returns the sum of ticks accumulated across all active tasks.
+    #[must_use]
+    pub fn total_ticks(&self) -> u64 {
+        self.tasks
+            .iter()
+            .filter(|t| t.used)
+            .map(|t| t.ticks)
+            .sum()
+    }
+
     /// Returns an iterator over all active tasks.
     pub fn tasks(&self) -> impl Iterator<Item = &TaskEntry> {
         self.tasks.iter().filter(|t| t.used)
