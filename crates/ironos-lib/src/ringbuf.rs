@@ -124,4 +124,23 @@ mod tests {
         assert_eq!(ring.pop(), None);
         assert!(ring.is_empty());
     }
+
+    #[test]
+    fn test_clear_default_and_remaining_capacity() {
+        let mut ring = RingBuffer::<3>::default();
+        assert_eq!(ring.remaining_capacity(), 3);
+        assert!(ring.push(b'x').is_ok());
+        assert_eq!(ring.remaining_capacity(), 2);
+        assert!(ring.push(b'y').is_ok());
+        assert_eq!(ring.len(), 2);
+        assert_eq!(ring.remaining_capacity(), 1);
+
+        ring.clear();
+        assert!(ring.is_empty());
+        assert_eq!(ring.len(), 0);
+        assert_eq!(ring.remaining_capacity(), 3);
+        assert_eq!(ring.pop(), None);
+        assert!(ring.push(b'z').is_ok());
+        assert_eq!(ring.pop(), Some(b'z'));
+    }
 }
