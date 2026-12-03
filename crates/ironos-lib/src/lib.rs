@@ -34,4 +34,15 @@ mod tests {
         }
         assert_eq!(submitted, Some(Command::Help));
     }
+
+    #[test]
+    fn test_allocator_and_sv39_pte_mapping() {
+        let mut alloc = FrameAllocator::<1>::new(0x8000_0000);
+        let paddr = alloc.alloc_frame().expect("frame");
+        let pte = PageTableEntry::new(paddr, PageTableEntry::V | PageTableEntry::R | PageTableEntry::W);
+        assert!(pte.is_valid());
+        assert!(pte.is_leaf());
+        assert_eq!(pte.paddr(), paddr);
+        assert!(alloc.free_frame(paddr));
+    }
 }
