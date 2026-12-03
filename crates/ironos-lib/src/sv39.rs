@@ -217,4 +217,13 @@ mod tests {
         let decoded = Sv39VirtAddr::from_vaddr(encoded);
         assert_eq!(decoded, va);
     }
+
+    #[test]
+    fn test_user_and_global_flags_preserve_paddr() {
+        let flags = PageTableEntry::V | PageTableEntry::R | PageTableEntry::U | PageTableEntry::G;
+        let pte = PageTableEntry::new(0x8000_3000, flags);
+        assert!(pte.is_valid());
+        assert!(pte.is_leaf());
+        assert_eq!(pte.paddr(), 0x8000_3000);
+    }
 }
