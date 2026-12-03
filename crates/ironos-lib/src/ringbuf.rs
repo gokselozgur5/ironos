@@ -83,6 +83,14 @@ impl<const N: usize> RingBuffer<N> {
         self.len -= 1;
         Some(byte)
     }
+
+    /// Returns the front byte without removing it.
+    pub fn peek(&self) -> Option<u8> {
+        if self.is_empty() {
+            return None;
+        }
+        Some(self.buf[self.head])
+    }
 }
 
 impl<const N: usize> Default for RingBuffer<N> {
