@@ -236,4 +236,21 @@ mod tests {
             assert_eq!(alloc.used_count() + alloc.free_count(), alloc.total_count());
         }
     }
+
+    #[test]
+    fn test_is_empty_and_is_full_transitions() {
+        let mut alloc = FrameAllocator::<1>::new(0x1000);
+        assert!(alloc.is_empty());
+        assert!(!alloc.is_full());
+
+        for _ in 0..64 {
+            assert!(alloc.alloc_frame().is_some());
+        }
+        assert!(!alloc.is_empty());
+        assert!(alloc.is_full());
+
+        assert!(alloc.free_frame(0x1000));
+        assert!(!alloc.is_empty());
+        assert!(!alloc.is_full());
+    }
 }
