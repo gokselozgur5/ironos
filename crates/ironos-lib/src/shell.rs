@@ -242,4 +242,10 @@ mod tests {
         lb.clear();
         assert_eq!(lb.len(), 0);
     }
+
+    #[test]
+    fn test_parse_command_handles_whitespace() {
+        assert_eq!(parse_command("  help  "), Command::Help);
+        assert_eq!(parse_command("  cat  readme  "), Command::Cat("readme"));
+    }
 }
