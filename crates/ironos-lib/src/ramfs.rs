@@ -214,4 +214,16 @@ mod tests {
         assert_eq!(fs.used_bytes(), 6);
         assert_eq!(fs.read("c"), Some(&b"89"[..]));
     }
+
+    #[test]
+    fn test_ramfs_validation_errors() {
+        let mut fs = RamFs::<2, 4>::new();
+        assert!(fs.create_or_write("", b"a").is_err());
+        let long_name = "a".repeat(MAX_NAME_LEN + 1);
+        assert!(fs.create_or_write(&long_name, b"a").is_err());
+        assert!(fs.create_or_write("ok", b"12345").is_err());
+        assert_eq!(fs.file_count(), 0);
+        assert!(fs.create_or_write("empty", b"").is_ok());
+        assert_eq!(fs.read("empty"), Some(&b""[..]));
+    }
 }
