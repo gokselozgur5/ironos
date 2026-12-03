@@ -248,4 +248,14 @@ mod tests {
         assert_eq!(parse_command("  help  "), Command::Help);
         assert_eq!(parse_command("  cat  readme  "), Command::Cat("readme"));
     }
+
+    #[test]
+    fn test_line_buffer_truncates_at_capacity() {
+        let mut lb = LineBuffer::<3>::new();
+        for &b in b"abcdef" {
+            lb.push(b);
+        }
+        assert_eq!(lb.len(), 3);
+        assert_eq!(lb.push(b'\n'), Some("abc"));
+    }
 }
