@@ -266,4 +266,14 @@ mod tests {
         assert!(ring.is_empty());
         assert!(!ring.is_full());
     }
+
+    #[test]
+    fn test_try_push_slice_wraparound_and_overflow() {
+        let mut ring = RingBuffer::<4>::new();
+        assert!(ring.try_push_slice(b"ab").is_ok());
+        assert_eq!(ring.pop(), Some(b'a'));
+        assert!(ring.try_push_slice(b"cde").is_ok());
+        assert!(ring.try_push_slice(b"f").is_err());
+        assert_eq!(ring.len(), 4);
+    }
 }
