@@ -152,4 +152,19 @@ mod tests {
         buf.clear();
         assert_eq!(buf.push(b'\r'), Some(""));
     }
+
+    #[test]
+    fn test_line_buffer_capacity_and_empty_backspace() {
+        let mut buf = LineBuffer::<3>::default();
+        assert!(buf.is_empty());
+        assert_eq!(buf.push(0x08), None);
+        assert!(buf.is_empty());
+
+        for byte in b"abcd" {
+            buf.push(*byte);
+        }
+        assert_eq!(buf.len(), 3);
+        assert!(!buf.is_empty());
+        assert_eq!(buf.push(b'\n'), Some("abc"));
+    }
 }
