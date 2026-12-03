@@ -178,4 +178,16 @@ mod tests {
         assert!(alloc.free_frame(0x2000 + 63 * PAGE_SIZE));
         assert_eq!(alloc.alloc_frame(), Some(0x2000 + 63 * PAGE_SIZE));
     }
+
+    #[test]
+    fn test_base_paddr_and_multi_word_allocation() {
+        let mut alloc = FrameAllocator::<2>::new(0x8000_0000);
+        assert_eq!(alloc.base_paddr(), 0x8000_0000);
+        for i in 0..65 {
+            let expected = 0x8000_0000 + i * PAGE_SIZE;
+            assert_eq!(alloc.alloc_frame(), Some(expected));
+        }
+        assert_eq!(alloc.used_count(), 65);
+        assert_eq!(alloc.free_count(), 63);
+    }
 }
