@@ -250,4 +250,16 @@ mod tests {
         assert_eq!(fs.file_size(&max_name), Some(4));
         assert_eq!(fs.used_bytes(), 4);
     }
+
+    #[test]
+    fn test_overwrite_truncation_and_growth() {
+        let mut fs = RamFs::<2, 8>::new();
+        fs.create_or_write("log", b"abcdef").unwrap();
+        assert_eq!(fs.file_size("log"), Some(6));
+        fs.create_or_write("log", b"xy").unwrap();
+        assert_eq!(fs.read("log"), Some(&b"xy"[..]));
+        assert_eq!(fs.used_bytes(), 2);
+        fs.create_or_write("log", b"12345678").unwrap();
+        assert_eq!(fs.file_size("log"), Some(8));
+    }
 }
