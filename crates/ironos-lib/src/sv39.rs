@@ -98,18 +98,6 @@ impl Sv39VirtAddr {
         self.offset == 0
     }
 
-/// Returns `true` if `addr` is aligned to a 4 KiB page boundary.
-#[must_use]
-pub const fn is_page_aligned(addr: usize) -> bool {
-    (addr & 0xFFF) == 0
-}
-
-/// Aligns `addr` down to the nearest 4 KiB page boundary.
-#[must_use]
-pub const fn align_down(addr: usize) -> usize {
-    addr & !0xFFF
-}
-
     /// Encodes components back into a 64-bit canonical virtual address.
     #[must_use]
     pub const fn to_vaddr(&self) -> usize {
@@ -123,6 +111,18 @@ pub const fn align_down(addr: usize) -> usize {
             v
         }
     }
+}
+
+/// Returns `true` if `addr` is aligned to a 4 KiB page boundary.
+#[must_use]
+pub const fn is_page_aligned(addr: usize) -> bool {
+    (addr & 0xFFF) == 0
+}
+
+/// Aligns `addr` down to the nearest 4 KiB page boundary.
+#[must_use]
+pub const fn align_down(addr: usize) -> usize {
+    addr & !0xFFF
 }
 
 #[cfg(test)]

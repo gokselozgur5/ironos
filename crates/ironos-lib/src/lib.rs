@@ -67,9 +67,9 @@ mod tests {
 
     #[test]
     fn test_allocator_frame_alignment_with_sv39() {
-        let mut alloc = allocator::FrameAllocator::<1>::new(0x8000_0000);
+        let mut alloc = FrameAllocator::<1>::new(0x8000_0000);
         let frame = alloc.alloc_frame().expect("frame");
-        assert!(sv39::is_page_aligned(frame));
-        assert_eq!(sv39::align_down(frame + 123), frame);
+        assert!(crate::sv39::is_page_aligned(frame));
+        assert_eq!(crate::sv39::align_down(frame + 123), frame);
     }
 }
