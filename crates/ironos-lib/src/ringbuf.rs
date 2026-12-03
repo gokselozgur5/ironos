@@ -276,4 +276,19 @@ mod tests {
         assert!(ring.try_push_slice(b"f").is_err());
         assert_eq!(ring.len(), 4);
     }
+
+    #[test]
+    fn test_pop_into_partial_and_full_drain() {
+        let mut ring = RingBuffer::<5>::new();
+        assert!(ring.try_push_slice(b"hello").is_ok());
+
+        let mut head = [0u8; 2];
+        assert_eq!(ring.pop_into(&mut head), 2);
+        assert_eq!(&head, b"he");
+
+        let mut tail = [0u8; 4];
+        assert_eq!(ring.pop_into(&mut tail), 3);
+        assert_eq!(&tail[..3], b"llo");
+        assert!(ring.is_empty());
+    }
 }
