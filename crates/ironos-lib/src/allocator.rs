@@ -166,4 +166,16 @@ mod tests {
         assert_eq!(alloc.alloc_frame(), None);
         assert!(!alloc.free_frame(0x1000));
     }
+
+    #[test]
+    fn test_full_capacity_exhaustion_and_recovery() {
+        let mut alloc = FrameAllocator::<1>::new(0x2000);
+        for _ in 0..64 {
+            assert!(alloc.alloc_frame().is_some());
+        }
+        assert_eq!(alloc.free_count(), 0);
+        assert_eq!(alloc.alloc_frame(), None);
+        assert!(alloc.free_frame(0x2000 + 63 * PAGE_SIZE));
+        assert_eq!(alloc.alloc_frame(), Some(0x2000 + 63 * PAGE_SIZE));
+    }
 }
