@@ -288,4 +288,15 @@ mod tests {
         assert!(!fs.delete("ghost"));
         assert_eq!(fs.read("ghost"), None);
     }
+
+    #[test]
+    fn test_used_bytes_tracks_multiple_files() {
+        let mut fs = RamFs::<3, 16>::new();
+        fs.create_or_write("f1", b"123").unwrap();
+        fs.create_or_write("f2", b"4567").unwrap();
+        assert_eq!(fs.files().count(), 2);
+        assert_eq!(fs.used_bytes(), 7);
+        assert!(fs.delete("f1"));
+        assert_eq!(fs.used_bytes(), 4);
+    }
 }
