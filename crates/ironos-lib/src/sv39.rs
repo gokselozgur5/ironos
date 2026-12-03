@@ -188,4 +188,12 @@ mod tests {
         assert_eq!((zero.vpn2, zero.vpn1, zero.vpn0, zero.offset), (0, 0, 0, 0));
         assert_eq!(zero.to_vaddr(), 0);
     }
+
+    #[test]
+    fn test_execute_only_leaf_entry() {
+        let exec = PageTableEntry::new(0x8000_2000, PageTableEntry::V | PageTableEntry::X);
+        assert!(exec.is_valid());
+        assert!(exec.is_leaf());
+        assert_eq!(exec.paddr(), 0x8000_2000);
+    }
 }
