@@ -175,4 +175,15 @@ mod tests {
         assert_eq!(parse_command("write only_name"), Command::Write("only_name", ""));
         assert_eq!(parse_command("  cat   motd  "), Command::Cat("motd"));
     }
+
+    #[test]
+    fn test_line_buffer_is_empty_and_whitespace() {
+        let mut lb = LineBuffer::<8>::new();
+        assert!(lb.is_empty());
+        assert_eq!(lb.push(b'a'), None);
+        assert!(!lb.is_empty());
+        lb.clear();
+        assert!(lb.is_empty());
+        assert_eq!(parse_command("   \t  "), Command::Empty);
+    }
 }
