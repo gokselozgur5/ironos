@@ -248,4 +248,11 @@ mod tests {
         assert_eq!(align_down(0x8000_1FFF), 0x8000_1000);
         assert_eq!(align_down(0x8000_1000), 0x8000_1000);
     }
+
+    #[test]
+    fn test_page_table_entry_ppn_extraction() {
+        let pte = PageTableEntry::new(0x8000_4000, PageTableEntry::V | PageTableEntry::R);
+        assert_eq!(pte.ppn(), 0x8000_4);
+        assert_eq!(pte.paddr(), 0x8000_4000);
+    }
 }
