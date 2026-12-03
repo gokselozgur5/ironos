@@ -26,13 +26,13 @@ mod tests {
             ring.push(b).unwrap();
         }
         let mut lb = LineBuffer::<16>::new();
-        let mut submitted = None;
         while let Some(b) = ring.pop() {
             if let Some(line) = lb.push(b) {
-                submitted = Some(parse_command(line));
+                assert_eq!(parse_command(line), Command::Help);
+                return;
             }
         }
-        assert_eq!(submitted, Some(Command::Help));
+        panic!("expected submitted command");
     }
 
     #[test]
@@ -54,5 +54,14 @@ mod tests {
         assert_eq!(sched.schedule_next(), Some(tid));
         fs.create_or_write("status", b"running").unwrap();
         assert_eq!(fs.read("status"), Some(&b"running"[..]));
+    }
+
+    #[test]
+    fn test_shell_command_dispatch_with_ramfs() {
+        let mut fs = RamFs::<2, 16>::new();
+        if let Command::Write(name, body) = parse_command("write motd hello") {
+            fs.create_or_write(name, body.as_bytes()).unwrap();
+        }
+        assert_eq!(fs.read("motd"), Some(&b"hello"[..]));
     }
 }
