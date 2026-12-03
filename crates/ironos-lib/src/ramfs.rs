@@ -281,4 +281,11 @@ mod tests {
         assert!(fs.create_or_write("b", b"3456").is_ok());
         assert_eq!(fs.read("b"), Some(&b"3456"[..]));
     }
+
+    #[test]
+    fn test_delete_missing_file_returns_false() {
+        let mut fs = RamFs::<2, 8>::new();
+        assert!(!fs.delete("ghost"));
+        assert_eq!(fs.read("ghost"), None);
+    }
 }
