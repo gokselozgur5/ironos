@@ -260,4 +260,18 @@ mod tests {
         assert_eq!(sched.schedule_next(), None);
         assert_eq!(sched.current_task_id(), None);
     }
+
+    #[test]
+    fn test_multi_round_fairness() {
+        let mut sched = Scheduler::<2>::new();
+        let t1 = sched.spawn("t1").unwrap();
+        let t2 = sched.spawn("t2").unwrap();
+        for _ in 0..3 {
+            assert_eq!(sched.schedule_next(), Some(t1));
+            sched.on_tick();
+            assert_eq!(sched.schedule_next(), Some(t2));
+            sched.on_tick();
+        }
+        assert!(sched.tasks().all(|t| t.ticks == 3));
+    }
 }
