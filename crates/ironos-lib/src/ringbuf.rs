@@ -164,4 +164,15 @@ mod tests {
         }
         assert!(ring.is_empty());
     }
+
+    #[test]
+    fn test_peek_empty_and_populated() {
+        let mut ring = RingBuffer::<2>::new();
+        assert_eq!(ring.peek(), None);
+        assert!(ring.push(b'x').is_ok());
+        assert_eq!(ring.peek(), Some(b'x'));
+        assert_eq!(ring.len(), 1);
+        assert_eq!(ring.pop(), Some(b'x'));
+        assert_eq!(ring.peek(), None);
+    }
 }
