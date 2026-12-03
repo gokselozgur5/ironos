@@ -170,4 +170,23 @@ mod tests {
         assert!(!empty.is_valid());
         assert!(!empty.is_leaf());
     }
+
+    #[test]
+    fn test_non_leaf_and_write_flag_entries() {
+        let branch = PageTableEntry::new(0x8000_0000, PageTableEntry::V);
+        assert!(branch.is_valid());
+        assert!(!branch.is_leaf());
+
+        let write_only = PageTableEntry::new(0x8000_1000, PageTableEntry::V | PageTableEntry::W);
+        assert!(write_only.is_valid());
+        assert!(write_only.is_leaf());
+    }
+
+    #[test]
+    fn test_vaddr_zero_and_page_offset() {
+        let zero = VAddr::new(0);
+        assert_eq!(zero.vpn(), [0, 0, 0]);
+        assert_eq!(zero.page_offset(), 0);
+        assert_eq!(VAddr::from_parts([0, 0, 0], 0xABC).as_usize(), 0xABC);
+    }
 }
