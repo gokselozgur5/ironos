@@ -164,6 +164,25 @@ impl<const MAX_FILES: usize, const MAX_DATA: usize> RamFs<MAX_FILES, MAX_DATA> {
         }
         self.count = 0;
     }
+
+    /// Renames an existing file from `old_name` to `new_name`.
+    pub fn rename(&mut self, old_name: &str, new_name: &str) -> Result<(), &'static str> {
+        let new_bytes = new_name.as_bytes();
+        if new_bytes.is_empty() || new_bytes.len() > MAX_NAME_LEN {
+            return Err("invalid filename length");
+        }
+        if self.exists(new_name) {
+            return Err("target file already exists");
+        }
+        let slot = self
+            .files
+            .iter_mut()
+            .find(|f| f.used && f.name() == old_name)
+            .ok_or("source file not found")?;
+        slot.name[..new_bytes.len()].copy_from_slice(new_bytes);
+        slot.name_len = new_bytes.len();
+        Ok(())
+    }
 }
 
 impl<const MAX_FILES: usize, const MAX_DATA: usize> Default for RamFs<MAX_FILES, MAX_DATA> {
