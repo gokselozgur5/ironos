@@ -137,6 +137,23 @@ impl<const N: usize> Scheduler<N> {
     pub fn tasks(&self) -> impl Iterator<Item = &TaskEntry> {
         self.tasks.iter().filter(|t| t.used)
     }
+
+    /// Returns the number of active tasks in the scheduler.
+    #[must_use]
+    pub fn active_count(&self) -> usize {
+        self.tasks.iter().filter(|t| t.used).count()
+    }
+
+    /// Returns the ID of the currently running task, if any.
+    #[must_use]
+    pub fn current_task_id(&self) -> Option<usize> {
+        let idx = self.current?;
+        if self.tasks[idx].used && self.tasks[idx].state == TaskState::Running {
+            Some(self.tasks[idx].id)
+        } else {
+            None
+        }
+    }
 }
 
 impl<const N: usize> Default for Scheduler<N> {
