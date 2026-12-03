@@ -262,4 +262,13 @@ mod tests {
         fs.create_or_write("log", b"12345678").unwrap();
         assert_eq!(fs.file_size("log"), Some(8));
     }
+
+    #[test]
+    fn test_empty_file_creation_and_read() {
+        let mut fs = RamFs::<2, 8>::new();
+        assert!(fs.create_or_write("empty", b"").is_ok());
+        assert_eq!(fs.file_size("empty"), Some(0));
+        assert_eq!(fs.read("empty"), Some(&b""[..]));
+        assert_eq!(fs.used_bytes(), 0);
+    }
 }
