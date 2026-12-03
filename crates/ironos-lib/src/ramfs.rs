@@ -328,4 +328,15 @@ mod tests {
         assert!(fs.delete("f1"));
         assert_eq!(fs.used_bytes(), 4);
     }
+
+    #[test]
+    fn test_clear_resets_file_count_and_used_bytes() {
+        let mut fs = RamFs::<2, 8>::new();
+        fs.create_or_write("a", b"12").unwrap();
+        fs.create_or_write("b", b"345").unwrap();
+        fs.clear();
+        assert_eq!(fs.file_count(), 0);
+        assert_eq!(fs.used_bytes(), 0);
+        assert!(!fs.exists("a"));
+    }
 }
