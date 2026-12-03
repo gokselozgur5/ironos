@@ -91,10 +91,12 @@ impl<const WORDS: usize> FrameAllocator<WORDS> {
         true
     }
 
+    /// Returns the total number of frames managed by the allocator.
     pub const fn total_count(&self) -> usize {
         Self::TOTAL_FRAMES
     }
 
+    /// Returns the number of currently allocated frames.
     pub const fn used_count(&self) -> usize {
         Self::TOTAL_FRAMES - self.free_frames
     }
