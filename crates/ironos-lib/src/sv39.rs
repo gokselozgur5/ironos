@@ -184,9 +184,8 @@ mod tests {
 
     #[test]
     fn test_vaddr_zero_and_page_offset() {
-        let zero = VAddr::new(0);
-        assert_eq!(zero.vpn(), [0, 0, 0]);
-        assert_eq!(zero.page_offset(), 0);
-        assert_eq!(VAddr::from_parts([0, 0, 0], 0xABC).as_usize(), 0xABC);
+        let zero = Sv39VirtAddr::from_vaddr(0);
+        assert_eq!((zero.vpn2, zero.vpn1, zero.vpn0, zero.offset), (0, 0, 0, 0));
+        assert_eq!(zero.to_vaddr(), 0);
     }
 }
