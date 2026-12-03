@@ -230,4 +230,16 @@ mod tests {
             Command::Write("note", "hello world")
         );
     }
+
+    #[test]
+    fn test_line_buffer_len_and_capacity_tracking() {
+        let mut lb = LineBuffer::<4>::new();
+        assert_eq!(lb.capacity(), 4);
+        assert_eq!(lb.len(), 0);
+        lb.push(b'a');
+        lb.push(b'b');
+        assert_eq!(lb.len(), 2);
+        lb.clear();
+        assert_eq!(lb.len(), 0);
+    }
 }
