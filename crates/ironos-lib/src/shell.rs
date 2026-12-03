@@ -192,4 +192,13 @@ mod tests {
         assert_eq!(parse_command("foobar"), Command::Unknown("foobar"));
         assert_eq!(parse_command("  reboot now  "), Command::Unknown("reboot"));
     }
+
+    #[test]
+    fn test_line_buffer_carriage_return_submits() {
+        let mut lb = LineBuffer::<8>::new();
+        assert_eq!(lb.push(b'l'), None);
+        assert_eq!(lb.push(b's'), None);
+        assert_eq!(lb.push(b'\r'), Some("ls"));
+        assert!(lb.is_empty());
+    }
 }
