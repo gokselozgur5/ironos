@@ -253,4 +253,16 @@ mod tests {
         assert!(!alloc.is_empty());
         assert!(!alloc.is_full());
     }
+
+    #[test]
+    fn test_double_free_returns_false_and_preserves_counts() {
+        let mut alloc = FrameAllocator::<1>::new(0x2000);
+        let frame = alloc.alloc_frame().expect("frame");
+        assert_eq!(alloc.used_count(), 1);
+        assert!(alloc.free_frame(frame));
+        assert_eq!(alloc.used_count(), 0);
+        assert!(!alloc.free_frame(frame));
+        assert_eq!(alloc.used_count(), 0);
+        assert_eq!(alloc.free_count(), 64);
+    }
 }
