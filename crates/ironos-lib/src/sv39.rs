@@ -204,4 +204,17 @@ mod tests {
         assert!(!empty.is_leaf());
         assert_eq!(empty.paddr(), 0);
     }
+
+    #[test]
+    fn test_max_vpn_boundary_roundtrip() {
+        let va = Sv39VirtAddr {
+            vpn2: 511,
+            vpn1: 511,
+            vpn0: 511,
+            offset: 4095,
+        };
+        let encoded = va.to_vaddr();
+        let decoded = Sv39VirtAddr::from_vaddr(encoded);
+        assert_eq!(decoded, va);
+    }
 }
