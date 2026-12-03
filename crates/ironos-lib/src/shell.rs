@@ -100,6 +100,18 @@ impl<const N: usize> LineBuffer<N> {
             _ => None,
         }
     }
+
+    /// Returns the number of bytes currently buffered.
+    #[must_use]
+    pub const fn len(&self) -> usize {
+        self.len
+    }
+
+    /// Returns `true` if the line buffer is empty.
+    #[must_use]
+    pub const fn is_empty(&self) -> bool {
+        self.len == 0
+    }
 }
 
 impl<const N: usize> Default for LineBuffer<N> {
