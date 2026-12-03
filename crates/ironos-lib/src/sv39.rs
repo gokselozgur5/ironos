@@ -239,4 +239,13 @@ mod tests {
         assert!(pte.is_leaf());
         assert_eq!(pte.paddr(), 0x8000_3000);
     }
+
+    #[test]
+    fn test_is_page_aligned_and_align_down() {
+        assert!(is_page_aligned(0));
+        assert!(is_page_aligned(0x8000_1000));
+        assert!(!is_page_aligned(0x8000_1001));
+        assert_eq!(align_down(0x8000_1FFF), 0x8000_1000);
+        assert_eq!(align_down(0x8000_1000), 0x8000_1000);
+    }
 }
