@@ -339,4 +339,15 @@ mod tests {
         assert_eq!(fs.used_bytes(), 0);
         assert!(!fs.exists("a"));
     }
+
+    #[test]
+    fn test_rename_success_and_error_cases() {
+        let mut fs = RamFs::<2, 8>::new();
+        fs.create_or_write("old", b"data").unwrap();
+        assert!(fs.rename("old", "new").is_ok());
+        assert_eq!(fs.read("new"), Some(b"data".as_slice()));
+        assert!(!fs.exists("old"));
+        assert!(fs.rename("missing", "x").is_err());
+        assert!(fs.rename("new", "").is_err());
+    }
 }
