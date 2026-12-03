@@ -241,4 +241,13 @@ mod tests {
         assert!(fs.delete("doc"));
         assert_eq!(fs.file_size("doc"), None);
     }
+
+    #[test]
+    fn test_max_filename_and_exact_capacity() {
+        let mut fs = RamFs::<1, 4>::new();
+        let max_name = "x".repeat(MAX_NAME_LEN);
+        assert!(fs.create_or_write(&max_name, b"1234").is_ok());
+        assert_eq!(fs.file_size(&max_name), Some(4));
+        assert_eq!(fs.used_bytes(), 4);
+    }
 }
