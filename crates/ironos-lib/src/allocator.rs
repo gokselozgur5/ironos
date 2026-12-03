@@ -190,4 +190,17 @@ mod tests {
         assert_eq!(alloc.used_count(), 65);
         assert_eq!(alloc.free_count(), 63);
     }
+
+    #[test]
+    fn test_free_frame_across_word_boundaries() {
+        let mut alloc = FrameAllocator::<2>::new(0x1000);
+        let mut frames = [0usize; 66];
+        for slot in frames.iter_mut() {
+            *slot = alloc.alloc_frame().expect("frame");
+        }
+        assert!(alloc.free_frame(frames[63]));
+        assert!(alloc.free_frame(frames[64]));
+        assert_eq!(alloc.alloc_frame(), Some(frames[63]));
+        assert_eq!(alloc.alloc_frame(), Some(frames[64]));
+    }
 }
