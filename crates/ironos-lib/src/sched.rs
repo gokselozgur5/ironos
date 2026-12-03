@@ -284,4 +284,12 @@ mod tests {
         assert_eq!(sched.active_count(), 0);
         assert_eq!(sched.schedule_next(), None);
     }
+
+    #[test]
+    fn test_spawn_fails_when_capacity_reached() {
+        let mut sched = Scheduler::<1>::new();
+        assert!(sched.spawn("only").is_ok());
+        assert!(sched.spawn("extra").is_err());
+        assert_eq!(sched.active_count(), 1);
+    }
 }
