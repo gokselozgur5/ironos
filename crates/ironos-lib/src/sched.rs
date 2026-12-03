@@ -217,4 +217,20 @@ mod tests {
         sched.on_tick();
         assert_eq!(sched.current_task_id(), None);
     }
+
+    #[test]
+    fn test_active_count_and_multi_task_wraparound() {
+        let mut sched = Scheduler::<3>::new();
+        let a = sched.spawn("a").unwrap();
+        let b = sched.spawn("b").unwrap();
+        let c = sched.spawn("c").unwrap();
+        assert_eq!(sched.active_count(), 3);
+
+        assert_eq!(sched.schedule_next(), Some(a));
+        assert_eq!(sched.current_task_id(), Some(a));
+        assert_eq!(sched.schedule_next(), Some(b));
+        assert_eq!(sched.schedule_next(), Some(c));
+        assert_eq!(sched.schedule_next(), Some(a));
+        assert_eq!(sched.current_task_id(), Some(a));
+    }
 }
