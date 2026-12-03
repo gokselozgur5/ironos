@@ -231,4 +231,14 @@ mod tests {
         assert!(fs.create_or_write("empty", b"").is_ok());
         assert_eq!(fs.read("empty"), Some(&b""[..]));
     }
+
+    #[test]
+    fn test_file_size_present_and_missing() {
+        let mut fs = RamFs::<2, 8>::new();
+        assert_eq!(fs.file_size("missing"), None);
+        fs.create_or_write("doc", b"hello").unwrap();
+        assert_eq!(fs.file_size("doc"), Some(5));
+        assert!(fs.delete("doc"));
+        assert_eq!(fs.file_size("doc"), None);
+    }
 }
