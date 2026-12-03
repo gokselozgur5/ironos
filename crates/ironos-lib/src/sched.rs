@@ -345,4 +345,17 @@ mod tests {
         assert!(sched.is_empty());
         assert!(!sched.terminate(t1));
     }
+
+    #[test]
+    fn test_total_ticks_sums_ticks_across_tasks() {
+        let mut sched = Scheduler::<2>::new();
+        sched.spawn("a").unwrap();
+        sched.spawn("b").unwrap();
+        sched.schedule_next();
+        sched.on_tick();
+        sched.on_tick();
+        sched.schedule_next();
+        sched.on_tick();
+        assert_eq!(sched.total_ticks(), 3);
+    }
 }
